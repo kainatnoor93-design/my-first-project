@@ -12,7 +12,7 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, History, Home, PackagePlus, User, HeartPulse, Stethoscope } from 'lucide-react';
+import { Bot, CalendarDays, History, Home, PackagePlus, User, HeartPulse } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
@@ -23,7 +23,6 @@ const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/medications', label: 'Medications', icon: PackagePlus },
   { href: '/history', label: 'History', icon: History },
-  { href: '/diet-planner', label: 'Diet Planner', icon: Stethoscope },
   { href: '/tools', label: 'Tools', icon: Bot },
 ];
 
