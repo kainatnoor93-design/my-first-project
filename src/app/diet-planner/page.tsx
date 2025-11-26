@@ -122,59 +122,60 @@ export default function DietPlannerPage() {
                                      <FormField control={form.control} name="activityLevel" render={({ field }) => ( <FormItem> <FormLabel>Activity Level</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl> <SelectTrigger><SelectValue /></SelectTrigger> </FormControl> <SelectContent> <SelectItem value="sedentary">Sedentary (little or no exercise)</SelectItem> <SelectItem value="lightly_active">Lightly active (light exercise/sports 1-3 days/week)</SelectItem> <SelectItem value="moderately_active">Moderately active (moderate exercise/sports 3-5 days/week)</SelectItem> <SelectItem value="very_active">Very active (hard exercise/sports 6-7 days a week)</SelectItem> <SelectItem value="extra_active">Extra active (very hard exercise & physical job)</SelectItem> </SelectContent> </Select> <FormMessage /> </FormItem> )} />
                                      <FormField control={form.control} name="dietaryPreference" render={({ field }) => ( <FormItem> <FormLabel>Dietary Preference</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl> <SelectTrigger><SelectValue /></SelectTrigger> </FormControl> <SelectContent> <SelectItem value="anything">Anything</SelectItem> <SelectItem value="vegetarian">Vegetarian</SelectItem> <SelectItem value="vegan">Vegan</SelectItem> <SelectItem value="pescatarian">Pescatarian</SelectItem> </SelectContent> </Select> <FormMessage /> </FormItem> )} />
                                      
-                                     <FormField
+                                    <FormField
                                         control={form.control}
                                         name="healthGoals"
-                                        render={() => (
+                                        render={({ field }) => (
                                             <FormItem>
                                                 <div className="mb-4">
                                                     <FormLabel>Health Goals</FormLabel>
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-2">
-                                                {healthGoals.map((item) => (
-                                                    <FormField
-                                                        key={item.id}
-                                                        control={form.control}
-                                                        name="healthGoals"
-                                                        render={({ field }) => (
+                                                    {healthGoals.map((item) => (
                                                         <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
                                                             <FormControl>
-                                                                <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
+                                                                <Checkbox
+                                                                    checked={field.value?.includes(item.id)}
+                                                                    onCheckedChange={(checked) => {
+                                                                        return checked
+                                                                            ? field.onChange([...(field.value || []), item.id])
+                                                                            : field.onChange(field.value?.filter((value) => value !== item.id));
+                                                                    }}
+                                                                />
                                                             </FormControl>
                                                             <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
                                                         </FormItem>
-                                                        )}
-                                                    />
-                                                ))}
+                                                    ))}
                                                 </div>
                                                 <FormMessage />
                                             </FormItem>
                                         )}
                                     />
 
+
                                     <FormField
                                         control={form.control}
                                         name="medicalConditions"
-                                        render={() => (
+                                        render={({ field }) => (
                                             <FormItem>
                                                 <div className="mb-4">
                                                     <FormLabel>Medical Conditions (optional)</FormLabel>
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     {medicalConditions.map((item) => (
-                                                        <FormField
-                                                            key={item.id}
-                                                            control={form.control}
-                                                            name="medicalConditions"
-                                                            render={({ field }) => (
-                                                            <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
-                                                                <FormControl>
-                                                                    <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
-                                                                </FormControl>
-                                                                <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
-                                                            </FormItem>
-                                                            )}
-                                                        />
+                                                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                                                            <FormControl>
+                                                                <Checkbox
+                                                                    checked={field.value?.includes(item.id)}
+                                                                    onCheckedChange={(checked) => {
+                                                                        return checked
+                                                                            ? field.onChange([...(field.value || []), item.id])
+                                                                            : field.onChange(field.value?.filter((value) => value !== item.id));
+                                                                    }}
+                                                                />
+                                                            </FormControl>
+                                                            <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
+                                                        </FormItem>
                                                     ))}
                                                 </div>
                                                 <FormMessage />
