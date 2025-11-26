@@ -29,7 +29,7 @@ export default function AppointmentsPage() {
             <CalendarPlus className="h-8 w-8 text-primary"/>
             Book an Appointment
         </h1>
-        <p className="text-muted-foreground">Schedule a session with a dietitian.</p>
+        <p className="text-muted-foreground">scheduled a session with doctor</p>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
