@@ -9,15 +9,30 @@ export const SymptomCheckerInputSchema = z.object({
 export type SymptomCheckerInput = z.infer<typeof SymptomCheckerInputSchema>;
 
 export const SymptomCheckerOutputSchema = z.object({
-  potentialConditions: z
-    .array(z.string())
+  isSerious: z
+    .boolean()
     .describe(
-      'A list of potential medical conditions that could be related to the symptoms.'
+      'Set to true if symptoms are serious and require immediate medical attention.'
+    ),
+  possibleCause: z
+    .string()
+    .describe(
+      'A general, non-diagnostic category for the symptoms (e.g., "Digestive Discomfort", "Possible Viral Infection").'
     ),
   analysis: z
     .string()
     .describe(
-      'A detailed analysis of the symptoms and why they might relate to the potential conditions.'
+      'A brief analysis of the symptoms and why they might relate to the possible cause.'
+    ),
+  overTheCounterMedication: z
+    .string()
+    .describe(
+      'A list of safe, common over-the-counter medication options. Must include a disclaimer to consult a doctor.'
+    ),
+  naturalRemedies: z
+    .string()
+    .describe(
+      'Dietitian-based natural remedies and lifestyle suggestions (e.g., hydration, herbal teas, foods to eat/avoid).'
     ),
   disclaimer: z
     .string()
@@ -25,4 +40,5 @@ export const SymptomCheckerOutputSchema = z.object({
       'A standard disclaimer stating that this is not medical advice and the user should consult a healthcare professional.'
     ),
 });
+
 export type SymptomCheckerOutput = z.infer<typeof SymptomCheckerOutputSchema>;
