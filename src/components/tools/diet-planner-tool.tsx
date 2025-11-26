@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { generateDietPlanAction } from '@/app/actions';
 import { DietPlanInputSchema, type DietPlanOutput } from '@/ai/schemas/diet-plan-schemas';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
@@ -369,3 +369,5 @@ function MealCard({ meal, title }: { meal: DietPlanOutput['plan'][0]['meals']['b
         </Card>
     )
 }
+
+    
