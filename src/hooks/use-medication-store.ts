@@ -71,6 +71,7 @@ export const useMedicationStore = () => {
           
           const logId = `${med.id}-${todayStr}-${time}`;
 
+          // Check if log already exists in the current state
           const existingLog = logs.find(l => l.id === logId);
 
           if (!existingLog) {
@@ -88,16 +89,24 @@ export const useMedicationStore = () => {
     });
 
     if (todaysLogs.length > 0) {
-      setLogs(prevLogs => [...prevLogs, ...todaysLogs]);
+        setLogs(prevLogs => {
+            const newLogs = todaysLogs.filter(tl => !prevLogs.some(pl => pl.id === tl.id));
+            return [...prevLogs, ...newLogs];
+        });
     }
 
     // Mark past upcoming doses as missed
-    setLogs(prevLogs => prevLogs.map(log => {
-      if (log.status === 'upcoming' && new Date(log.scheduledAt) < new Date()) {
-        return { ...log, status: 'missed' };
-      }
-      return log;
-    }));
+    setLogs(prevLogs => {
+        let hasChanged = false;
+        const updatedLogs = prevLogs.map(log => {
+          if (log.status === 'upcoming' && new Date(log.scheduledAt) < new Date()) {
+            hasChanged = true;
+            return { ...log, status: 'missed' };
+          }
+          return log;
+        });
+        return hasChanged ? updatedLogs : prevLogs;
+    });
 
   }, [medications, logs]);
 
@@ -117,11 +126,17 @@ export const useMedicationStore = () => {
   
   const updateMedication = (updatedMed: Medication) => {
     setMedications(prev => prev.map(med => med.id === updatedMed.id ? updatedMed : med));
+    // After updating a medication, we might need to regenerate doses for today.
+    // A simple way is to just call generateTodaysDoses, but that might lead to other issues.
+    // For now, let's assume schedule changes will be reflected on the next day's generation.
+    // A more robust solution might remove future logs for this med and regenerate them.
   };
 
   const deleteMedication = (medicationId: string) => {
     setMedications(prev => prev.filter(med => med.id !== medicationId));
-    setLogs(prev => prev.filter(log => log.medicationId !== medicationId));
+    // Also remove any scheduled logs for today and the future for this medication
+    const today = startOfDay(new Date());
+    setLogs(prev => prev.filter(log => log.medicationId !== medicationId || new Date(log.scheduledAt) < today));
   };
 
   const logDosage = (logId: string, status: 'taken') => {
