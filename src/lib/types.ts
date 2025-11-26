@@ -19,3 +19,12 @@ export interface DosageLog {
   actionAt: string | null; // ISO string, null if missed and not yet acted upon
   status: 'taken' | 'missed' | 'upcoming';
 }
+
+export interface Appointment {
+  id: string;
+  date: string; // ISO string for the date part
+  time: string; // "HH:mm" format
+  patientName: string;
+  notes?: string;
+  status: 'upcoming' | 'completed' | 'canceled';
+}

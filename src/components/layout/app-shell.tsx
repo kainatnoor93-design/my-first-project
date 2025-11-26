@@ -22,6 +22,7 @@ import { Button } from '../ui/button';
 const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/medications', label: 'Medications', icon: PackagePlus },
+  { href: '/appointments', label: 'Appointments', icon: CalendarDays },
   { href: '/history', label: 'History', icon: History },
   { href: '/tools', label: 'Tools', icon: Bot },
 ];
