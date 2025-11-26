@@ -55,15 +55,14 @@ Symptoms described by the user:
 
 **Response Flow:**
 
--   **If \`isSerious\` is \`true\`**:
-    -   `possibleCause`: "Potentially Serious Symptoms Detected"
-    -   `analysis`: "The symptoms you've described, such as [mention specific serious symptom], may require immediate medical attention."
-    -   `overTheCounterMedication`: "Self-medication is not recommended. Please seek professional medical help."
-    -   `naturalRemedies`: "Natural remedies are not a substitute for urgent medical care in this situation."
-    -   `disclaimer`: "Your symptoms may be serious. Please visit a doctor or emergency services immediately."
+If 'isSerious' is true, your response MUST be:
+- 'possibleCause': "Potentially Serious Symptoms Detected"
+- 'analysis': "The symptoms you've described, such as [mention specific serious symptom], may require immediate medical attention."
+- 'overTheCounterMedication': "Self-medication is not recommended. Please seek professional medical help."
+- 'naturalRemedies': "Natural remedies are not a substitute for urgent medical care in this situation."
+- 'disclaimer': "Your symptoms may be serious. Please visit a doctor or emergency services immediately."
 
--   **If \`isSerious\` is \`false\`**:
-    -   Fill out all fields (`possibleCause`, `analysis`, `overTheCounterMedication`, `naturalRemedies`, `disclaimer`) according to the instructions above.
+If 'isSerious' is false, fill out all fields ('possibleCause', 'analysis', 'overTheCounterMedication', 'naturalRemedies', 'disclaimer') according to the instructions above.
 
 Provide the final output in the required JSON format.
 `,
