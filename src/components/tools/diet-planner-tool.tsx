@@ -14,7 +14,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Checkbox } from '../ui/checkbox';
 import { Loader2, UtensilsCrossed } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
-import { ScrollArea } from '../ui/scroll-area';
 import { Badge } from '../ui/badge';
 
 const healthGoals = [
@@ -46,6 +45,8 @@ export function DietPlannerTool() {
       activityLevel: 'moderately_active',
       healthGoals: ['maintenance'],
       medicalConditions: [],
+      dietaryPreference: 'none',
+      specialConsideration: 'none',
       allergies: '',
     },
   });
@@ -166,6 +167,56 @@ export function DietPlannerTool() {
                     )}
                 />
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField
+                      control={form.control}
+                      name="dietaryPreference"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>Dietary Preferences</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                              <SelectTrigger>
+                                  <SelectValue placeholder="Select a diet type" />
+                              </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                  <SelectItem value="none">None</SelectItem>
+                                  <SelectItem value="keto">Keto</SelectItem>
+                                  <SelectItem value="vegan">Vegan</SelectItem>
+                                  <SelectItem value="vegetarian">Vegetarian</SelectItem>
+                              </SelectContent>
+                          </Select>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                  />
+                  <FormField
+                      control={form.control}
+                      name="specialConsideration"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>Special Considerations</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                              <SelectTrigger>
+                                  <SelectValue placeholder="Select any special needs" />
+                              </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                  <SelectItem value="none">None</SelectItem>
+                                  <SelectItem value="pregnancy">Pregnancy</SelectItem>
+                                  <SelectItem value="breastfeeding">Breastfeeding</SelectItem>
+                                  <SelectItem value="child">Child Nutrition</SelectItem>
+                                  <SelectItem value="senior">Senior Nutrition</SelectItem>
+                              </SelectContent>
+                          </Select>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                  />
+                </div>
+
                 <FormField
                     control={form.control}
                     name="healthGoals"
@@ -192,9 +243,9 @@ export function DietPlannerTool() {
                                         checked={field.value?.includes(item.id)}
                                         onCheckedChange={(checked) => {
                                         return checked
-                                            ? field.onChange([...field.value, item.id])
+                                            ? field.onChange([...(field.value || []), item.id])
                                             : field.onChange(
-                                                field.value?.filter(
+                                                (field.value || [])?.filter(
                                                 (value) => value !== item.id
                                                 )
                                             )
@@ -241,9 +292,9 @@ export function DietPlannerTool() {
                                         checked={field.value?.includes(item.id)}
                                         onCheckedChange={(checked) => {
                                         return checked
-                                            ? field.onChange([...field.value, item.id])
+                                            ? field.onChange([...(field.value || []), item.id])
                                             : field.onChange(
-                                                field.value?.filter(
+                                                (field.value || [])?.filter(
                                                 (value) => value !== item.id
                                                 )
                                             )

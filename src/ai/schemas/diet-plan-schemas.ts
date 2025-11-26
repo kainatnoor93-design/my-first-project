@@ -14,6 +14,10 @@ export const DietPlanInputSchema = z.object({
   ]),
   healthGoals: z.array(z.string()).min(1, 'At least one health goal is required.'),
   medicalConditions: z.array(z.string()),
+  dietaryPreference: z.enum(['none', 'vegan', 'vegetarian', 'keto']).optional(),
+  specialConsideration: z
+    .enum(['none', 'pregnancy', 'breastfeeding', 'child', 'senior'])
+    .optional(),
   allergies: z.string().optional(),
 });
 
