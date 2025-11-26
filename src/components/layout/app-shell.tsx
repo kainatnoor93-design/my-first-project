@@ -12,12 +12,11 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, History, Home, PackagePlus, User, HeartPulse } from 'lucide-react';
+import { Bot, CalendarDays, History, Home, PackagePlus, Stethoscope, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Button } from '../ui/button';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },

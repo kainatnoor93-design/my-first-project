@@ -2,6 +2,7 @@ import { MedicationInfoTool } from "@/components/tools/medication-info-tool";
 import { InteractionCheckerTool } from "@/components/tools/interaction-checker-tool";
 import { BmiCalculatorTool } from "@/components/tools/bmi-calculator-tool";
 import { DietPlannerTool } from "@/components/tools/diet-planner-tool";
+import { SymptomCheckerTool } from "@/components/tools/symptom-checker-tool";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Bot } from "lucide-react";
 
@@ -17,9 +18,10 @@ export default function ToolsPage() {
       </header>
 
       <Tabs defaultValue="info" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="info">Medication Information</TabsTrigger>
           <TabsTrigger value="interactions">Interaction Checker</TabsTrigger>
+          <TabsTrigger value="symptom-checker">Symptom Checker</TabsTrigger>
           <TabsTrigger value="bmi">BMI Calculator</TabsTrigger>
           <TabsTrigger value="diet">Diet Planner</TabsTrigger>
         </TabsList>
@@ -28,6 +30,9 @@ export default function ToolsPage() {
         </TabsContent>
         <TabsContent value="interactions">
             <InteractionCheckerTool />
+        </TabsContent>
+         <TabsContent value="symptom-checker">
+            <SymptomCheckerTool />
         </TabsContent>
         <TabsContent value="bmi">
             <BmiCalculatorTool />
