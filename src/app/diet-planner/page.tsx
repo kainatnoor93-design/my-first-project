@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -123,35 +124,33 @@ export default function DietPlannerPage() {
                                      <div>
                                         <FormLabel>Health Goals</FormLabel>
                                         <div className="grid grid-cols-2 gap-2 mt-2">
-                                            <FormField control={form.control} name="healthGoals" render={() => (
-                                                healthGoals.map((item) => (
-                                                    <FormField key={item.id} control={form.control} name="healthGoals" render={({ field }) => (
-                                                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
-                                                            <FormControl>
-                                                                <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
-                                                            </FormControl>
-                                                            <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
-                                                        </FormItem>
-                                                    )}
-                                                />
-                                            )))} />
+                                            {healthGoals.map((item) => (
+                                                <FormField key={item.id} control={form.control} name="healthGoals" render={({ field }) => (
+                                                    <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                                                        <FormControl>
+                                                            <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
+                                                        </FormControl>
+                                                        <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            ))}
                                         </div>
                                      </div>
                                      <div>
                                         <FormLabel>Medical Conditions (optional)</FormLabel>
                                         <div className="grid grid-cols-2 gap-2 mt-2">
-                                            <FormField control={form.control} name="medicalConditions" render={() => (
-                                                medicalConditions.map((item) => (
-                                                    <FormField key={item.id} control={form.control} name="medicalConditions" render={({ field }) => (
-                                                        <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
-                                                            <FormControl>
-                                                                <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
-                                                            </FormControl>
-                                                            <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
-                                                        </FormItem>
-                                                    )}
-                                                />
-                                            )))} />
+                                            {medicalConditions.map((item) => (
+                                                <FormField key={item.id} control={form.control} name="medicalConditions" render={({ field }) => (
+                                                    <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
+                                                        <FormControl>
+                                                            <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={(checked) => { return checked ? field.onChange([...field.value, item.id]) : field.onChange( field.value?.filter( (value) => value !== item.id ) ) }} />
+                                                        </FormControl>
+                                                        <FormLabel className="font-normal text-sm">{item.label}</FormLabel>
+                                                    </FormItem>
+                                                )}
+                                            />
+                                            ))}
                                         </div>
                                      </div>
                                      <FormField control={form.control} name="allergies" render={({ field }) => ( <FormItem> <FormLabel>Allergies (optional, comma-separated)</FormLabel> <FormControl> <Input placeholder="e.g., peanuts, shellfish" {...field} onChange={e => field.onChange(e.target.value.split(',').map(s => s.trim()))} /> </FormControl> <FormMessage /> </FormItem> )} />
@@ -267,3 +266,5 @@ function MealCard({ meal, title }: { meal: { name: string, calories: number, des
         </Card>
     );
 }
+
+    
