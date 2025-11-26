@@ -1,8 +1,11 @@
 'use server';
 
-import { getMedicationInformation, MedicationInformationInput } from "@/ai/flows/medication-information";
-import { checkOverTheCounterInteractions, OverTheCounterInteractionCheckInput } from "@/ai/flows/otc-interaction-check";
-import { generateDietPlan, DietPlanInput } from "@/ai/flows/diet-plan-flow";
+import { getMedicationInformation } from "@/ai/flows/medication-information";
+import { checkOverTheCounterInteractions } from "@/ai/flows/otc-interaction-check";
+import { generateDietPlan } from "@/ai/flows/diet-plan-flow";
+import type { MedicationInformationInput } from "@/ai/schemas/medication-information-schemas";
+import type { OverTheCounterInteractionCheckInput } from "@/ai/schemas/otc-interaction-check-schemas";
+import type { DietPlanInput } from "@/ai/schemas/diet-plan-schemas";
 
 export async function getMedicationInfoAction(input: MedicationInformationInput) {
     try {

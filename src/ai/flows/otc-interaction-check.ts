@@ -4,32 +4,11 @@
  * @fileOverview A flow that checks for potential negative interactions between multiple medications, including over-the-counter drugs.
  *
  * - checkOverTheCounterInteractions - A function that handles the check for potential negative interactions between medications.
- * - OverTheCounterInteractionCheckInput - The input type for the checkOverTheCounterInteractions function.
- * - OverTheCounterInteractionCheckOutput - The return type for the checkOverTheCounterInteractions function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { OverTheCounterInteractionCheckInputSchema, OverTheCounterInteractionCheckOutputSchema, type OverTheCounterInteractionCheckInput, type OverTheCounterInteractionCheckOutput } from '@/ai/schemas/otc-interaction-check-schemas';
 
-const OverTheCounterInteractionCheckInputSchema = z.object({
-  medications: z
-    .array(z.string())
-    .describe('A list of medications, including over-the-counter drugs.'),
-});
-export type OverTheCounterInteractionCheckInput = z.infer<
-  typeof OverTheCounterInteractionCheckInputSchema
->;
-
-const OverTheCounterInteractionCheckOutputSchema = z.object({
-  interactionReport: z
-    .string()
-    .describe(
-      'A report detailing any potential negative interactions between the provided medications.'
-    ),
-});
-export type OverTheCounterInteractionCheckOutput = z.infer<
-  typeof OverTheCounterInteractionCheckOutputSchema
->;
 
 export async function checkOverTheCounterInteractions(
   input: OverTheCounterInteractionCheckInput

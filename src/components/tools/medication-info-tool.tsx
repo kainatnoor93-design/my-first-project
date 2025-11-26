@@ -9,15 +9,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { MedicationInformationOutput } from '@/ai/flows/medication-information';
+import { type MedicationInformationOutput, MedicationInformationInputSchema } from '@/ai/schemas/medication-information-schemas';
 import Image from 'next/image';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { Loader2, Pill } from 'lucide-react';
 import placeholderImage from '@/lib/placeholder-images.json'
 
-const formSchema = z.object({
-  medicationName: z.string().min(2, 'Please enter a medication name.'),
-});
+const formSchema = MedicationInformationInputSchema;
 
 export function MedicationInfoTool() {
   const [result, setResult] = useState<MedicationInformationOutput | null>(null);

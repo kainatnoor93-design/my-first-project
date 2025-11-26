@@ -9,11 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { OverTheCounterInteractionCheckOutput } from '@/ai/flows/otc-interaction-check';
+import { OverTheCounterInteractionCheckOutputSchema, OverTheCounterInteractionCheckInputSchema, type OverTheCounterInteractionCheckOutput } from '@/ai/schemas/otc-interaction-check-schemas';
 import { Loader2, PlusCircle, Trash2, FlaskConical } from 'lucide-react';
 import { ScrollArea } from '../ui/scroll-area';
 
-const formSchema = z.object({
+const formSchema = OverTheCounterInteractionCheckInputSchema.extend({
   medications: z.array(
     z.object({
       name: z.string().min(2, 'Name is required.'),
