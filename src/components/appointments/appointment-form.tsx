@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '../ui/textarea';
 import { useAppointmentStore } from '@/hooks/use-appointment-store';
 import { format } from 'date-fns';
+import { Appointment } from '@/lib/types';
 
 const formSchema = z.object({
   patientName: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -17,7 +18,7 @@ const formSchema = z.object({
 interface AppointmentFormProps {
   date: Date;
   time: string;
-  onBookingSuccess: () => void;
+  onBookingSuccess: (appointment: Appointment) => void;
 }
 
 export function AppointmentForm({ date, time, onBookingSuccess }: AppointmentFormProps) {
@@ -31,12 +32,14 @@ export function AppointmentForm({ date, time, onBookingSuccess }: AppointmentFor
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    addAppointment({
+    const newAppointment = addAppointment({
       date: date.toISOString(),
       time,
       ...values,
     });
-    onBookingSuccess();
+    if (newAppointment) {
+      onBookingSuccess(newAppointment);
+    }
   };
 
   return (

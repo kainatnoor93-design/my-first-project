@@ -46,6 +46,7 @@ export const useAppointmentStore = () => {
       status: 'upcoming',
     };
     setAppointments(prev => [...prev, newAppointment].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime() || a.time.localeCompare(b.time)));
+    return newAppointment;
   };
 
   const cancelAppointment = (appointmentId: string) => {
