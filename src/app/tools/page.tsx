@@ -1,0 +1,31 @@
+import { MedicationInfoTool } from "@/components/tools/medication-info-tool";
+import { InteractionCheckerTool } from "@/components/tools/interaction-checker-tool";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Bot } from "lucide-react";
+
+export default function ToolsPage() {
+  return (
+    <div className="flex flex-col gap-8 p-4 md:p-8">
+       <header>
+        <h1 className="text-3xl font-bold text-foreground font-headline flex items-center gap-2">
+            <Bot className="h-8 w-8 text-primary"/>
+            AI Health Tools
+        </h1>
+        <p className="text-muted-foreground">Powered by generative AI to provide helpful insights.</p>
+      </header>
+
+      <Tabs defaultValue="info" className="w-full">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="info">Medication Information</TabsTrigger>
+          <TabsTrigger value="interactions">Interaction Checker</TabsTrigger>
+        </TabsList>
+        <TabsContent value="info">
+          <MedicationInfoTool />
+        </TabsContent>
+        <TabsContent value="interactions">
+            <InteractionCheckerTool />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "medication_default",
+      "description": "A generic placeholder for a medication.",
+      "imageUrl": "https://images.unsplash.com/photo-1622147459102-8a0f3727e4c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZWRpY2F0aW9uJTIwcGlsbHxlbnwwfHx8fDE3NjQxNjMwNjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medication pill"
+    }
+  ]
 }
