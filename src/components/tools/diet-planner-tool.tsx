@@ -15,12 +15,18 @@ import { Checkbox } from '../ui/checkbox';
 import { Loader2, UtensilsCrossed } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { Badge } from '../ui/badge';
+import { Separator } from '../ui/separator';
 
 const healthGoals = [
   { id: 'weight_loss', label: 'Weight Loss' },
   { id: 'weight_gain', label: 'Weight Gain' },
   { id: 'muscle_gain', label: 'Muscle Gain' },
   { id: 'maintenance', label: 'Maintenance' },
+  { id: 'athlete_endurance', label: 'Athlete: Endurance' },
+  { id: 'athlete_performance', label: 'Athlete: Performance' },
+  { id: 'immunity_boost', label: 'Immunity Boosting' },
+  { id: 'skin_glow', label: 'Improve Skin (Glow)' },
+  { id: 'hair_growth', label: 'Improve Hair Growth' },
 ] as const;
 
 const medicalConditions = [
@@ -28,7 +34,13 @@ const medicalConditions = [
   { id: 'diabetes', label: 'Diabetes' },
   { id: 'hypertension', label: 'Hypertension' },
   { id: 'obesity', label: 'Obesity' },
+  { id: 'thyroid', label: 'Thyroid/Hormonal Imbalance' },
+  { id: 'skin_acne', label: 'Skin Health (Acne)' },
+  { id: 'liver_detox', label: 'Liver Detox' },
+  { id: 'gut_health_ibs', label: 'IBS/Gut Health (Low-FODMAP)' },
+  { id: 'anti_inflammatory', label: 'Anti-Inflammatory' },
 ] as const;
+
 
 export function DietPlannerTool() {
   const [result, setResult] = useState<DietPlanOutput | null>(null);
@@ -77,72 +89,79 @@ export function DietPlannerTool() {
       <CardContent>
         {!result && (
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <FormField
-                  control={form.control}
-                  name="age"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Age</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 25" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="weight"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Weight (kg)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 70" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="height"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Height (cm)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 175" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div>
+                 <h3 className="text-lg font-medium mb-4">Your Profile</h3>
+                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <FormField
                     control={form.control}
-                    name="gender"
+                    name="age"
                     render={({ field }) => (
                         <FormItem>
-                        <FormLabel>Gender</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                            <SelectTrigger>
-                                <SelectValue placeholder="Select gender" />
-                            </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                <SelectItem value="male">Male</SelectItem>
-                                <SelectItem value="female">Female</SelectItem>
-                                <SelectItem value="other">Other</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <FormLabel>Age</FormLabel>
+                        <FormControl>
+                            <Input type="number" placeholder="e.g., 25" {...field} />
+                        </FormControl>
                         <FormMessage />
                         </FormItem>
                     )}
-                 />
+                    />
+                    <FormField
+                    control={form.control}
+                    name="weight"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Weight (kg)</FormLabel>
+                        <FormControl>
+                            <Input type="number" placeholder="e.g., 70" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <FormField
+                    control={form.control}
+                    name="height"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Height (cm)</FormLabel>
+                        <FormControl>
+                            <Input type="number" placeholder="e.g., 175" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="gender"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Gender</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select gender" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="male">Male</SelectItem>
+                                    <SelectItem value="female">Female</SelectItem>
+                                    <SelectItem value="other">Other</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </div>
               </div>
+              
+              <Separator />
 
-               <FormField
+              <div>
+                <h3 className="text-lg font-medium mb-4">Lifestyle & Preferences</h3>
+                 <FormField
                     control={form.control}
                     name="activityLevel"
                     render={({ field }) => (
@@ -167,7 +186,7 @@ export function DietPlannerTool() {
                     )}
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                   <FormField
                       control={form.control}
                       name="dietaryPreference"
@@ -216,17 +235,20 @@ export function DietPlannerTool() {
                       )}
                   />
                 </div>
+              </div>
 
+                <Separator />
+                
                 <FormField
                     control={form.control}
                     name="healthGoals"
                     render={() => (
                         <FormItem>
                         <div className="mb-4">
-                            <FormLabel className="text-base">Health Goals</FormLabel>
-                            <FormDescription>Select one or more goals.</FormDescription>
+                            <FormLabel className="text-lg font-medium">Health & Wellness Goals</FormLabel>
+                            <FormDescription>Select all that apply. The AI will tailor your plan to these goals.</FormDescription>
                         </div>
-                        <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
+                        <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
                         {healthGoals.map((item) => (
                             <FormField
                             key={item.id}
@@ -266,16 +288,18 @@ export function DietPlannerTool() {
                     )}
                 />
 
+                <Separator />
+                
                 <FormField
                     control={form.control}
                     name="medicalConditions"
                     render={() => (
                         <FormItem>
                         <div className="mb-4">
-                            <FormLabel className="text-base">Existing Medical Conditions</FormLabel>
-                            <FormDescription>Select any that apply to you. This will help tailor the diet.</FormDescription>
+                            <FormLabel className="text-lg font-medium">Medical & Health Conditions</FormLabel>
+                            <FormDescription>Select any existing conditions to help the AI create a safe and effective plan.</FormDescription>
                         </div>
-                         <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
+                         <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
                         {medicalConditions.map((item) => (
                             <FormField
                             key={item.id}
@@ -314,13 +338,15 @@ export function DietPlannerTool() {
                         </FormItem>
                     )}
                 />
-              
+                
+                <Separator />
+
                 <FormField
                   control={form.control}
                   name="allergies"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Allergies</FormLabel>
+                      <FormLabel className="text-lg font-medium">Allergies</FormLabel>
                       <FormDescription>List any food allergies, separated by commas (e.g., peanuts, shellfish).</FormDescription>
                       <FormControl>
                         <Input placeholder="e.g., peanuts, shellfish" {...field} />
@@ -329,11 +355,11 @@ export function DietPlannerTool() {
                     </FormItem>
                   )}
                 />
-              <Button type="submit" disabled={isLoading} size="lg">
+              <Button type="submit" disabled={isLoading} size="lg" className="w-full">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating Your Plan...
+                    Generating Your Personal Plan...
                   </>
                 ) : (
                   <>

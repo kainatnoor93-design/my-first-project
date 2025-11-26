@@ -32,14 +32,20 @@ User Profile:
 - Gender: {{{gender}}}
 - Activity Level: {{{activityLevel}}}
 
-Health Goals:
+Health & Wellness Goals:
 {{#each healthGoals}}
 - {{{this}}}
 {{/each}}
 
-Medical Conditions: {{#if medicalConditions}}{{#each medicalConditions}}- {{{this}}}{{/each}}{{else}}None{{/if}}
+Medical Conditions & Special Considerations:
+{{#if medicalConditions}}
+{{#each medicalConditions}}
+- {{{this}}}
+{{/each}}
+{{/if}}
+{{#if specialConsideration}}{{#if (not (eq specialConsideration "none"))}}- {{{specialConsideration}}}{{/if}}{{/if}}
+
 Dietary Preference: {{#if dietaryPreference}}{{{dietaryPreference}}}{{else}}None{{/if}}
-Special Consideration: {{#if specialConsideration}}{{{specialConsideration}}}{{else}}None{{/if}}
 Allergies: {{#if allergies}}{{{allergies}}}{{else}}None{{/if}}
 
 Instructions:
@@ -53,7 +59,7 @@ Instructions:
     - **Keto**: The plan must be high in fat, moderate in protein, and very low in carbohydrates.
     - **Vegan**: The plan must contain no animal products (meat, dairy, eggs, honey). Emphasize diverse plant-based protein sources.
     - **Vegetarian**: The plan must contain no meat or fish, but can include dairy and eggs.
-5.  **Handle Medical Conditions & Special Considerations**:
+5.  **Handle Health Goals, Medical Conditions & Special Considerations**:
     - **PCOS**: Recommend low-glycemic index foods, lean proteins, and healthy fats.
     - **Diabetes**: Focus on controlling carbohydrate intake, suggest complex carbs, and ensure consistent meal timing.
     - **Hypertension**: Create a low-sodium (low-salt) plan. Emphasize fruits, vegetables, and whole grains.
@@ -62,6 +68,14 @@ Instructions:
     - **Breastfeeding**: Focus on nutrient-dense and hydrating foods to support milk supply. Increase calorie recommendations slightly.
     - **Child**: Create a balanced plan appropriate for the child's age, focusing on growth and development. Use kid-friendly meal names.
     - **Senior**: Focus on bone health (calcium, Vitamin D), easy-to-digest foods, and managing chronic conditions.
+    - **Athlete (Endurance/Performance)**: Higher carbohydrate intake for energy, adequate protein for muscle repair, and focus on hydration.
+    - **Thyroid/Hormonal Imbalance**: Consider iodine-rich foods (if appropriate for the condition), selenium, and zinc. Avoid goitrogens if specified as a concern.
+    - **Immunity Boosting**: Focus on antioxidant-rich foods, vitamins C & D, zinc, and probiotics.
+    - **Skin Health (Acne/Glow)**: Emphasize water intake, antioxidants, omega-3s, and low-glycemic foods.
+    - **Hair Growth**: Include sources of protein, biotin, iron, and zinc.
+    - **Liver Detox**: Focus on whole, unprocessed foods, lots of vegetables (especially cruciferous), and hydration. Limit processed sugars and fats.
+    - **IBS/Gut Health**: If IBS is mentioned, create a Low-FODMAP plan, avoiding common trigger foods like onions, garlic, certain fruits, and wheat.
+    - **Anti-Inflammatory**: Emphasize omega-3 fatty acids, turmeric, ginger, leafy greens, and berries. Limit processed foods, sugar, and red meat.
 6.  **Handle Allergies**: Ensure NO meals in the plan contain the specified allergens.
 7.  **Provide a Summary**: Write a brief summary explaining the rationale behind the plan, including the target daily calorie intake and any key dietary recommendations.
 
