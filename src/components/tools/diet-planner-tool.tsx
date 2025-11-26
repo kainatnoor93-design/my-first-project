@@ -369,5 +369,3 @@ function MealCard({ meal, title }: { meal: DietPlanOutput['plan'][0]['meals']['b
         </Card>
     )
 }
-
-    
