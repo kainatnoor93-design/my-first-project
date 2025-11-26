@@ -13,6 +13,7 @@ import { HeartPulse, Scale } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
+  age: z.coerce.number().min(1, "Age must be a positive number."),
   unit: z.enum(['metric', 'imperial']),
   heightCm: z.coerce.number().optional(),
   heightFt: z.coerce.number().optional(),
@@ -44,6 +45,7 @@ export function BmiCalculatorTool() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      age: undefined,
       unit: 'metric',
       heightCm: undefined,
       heightFt: undefined,
@@ -94,27 +96,42 @@ export function BmiCalculatorTool() {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="unit"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Unit System</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+             <div className="grid grid-cols-2 gap-4">
+               <FormField
+                control={form.control}
+                name="age"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Age</FormLabel>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a unit system" />
-                      </SelectTrigger>
+                      <Input type="number" placeholder="e.g., 25" {...field} />
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value="metric">Metric (kg, cm)</SelectItem>
-                      <SelectItem value="imperial">Imperial (lb, ft, in)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="unit"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Unit System</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a unit system" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="metric">Metric (kg, cm)</SelectItem>
+                        <SelectItem value="imperial">Imperial (lb, ft, in)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {unit === 'metric' ? (
               <div className="grid grid-cols-2 gap-4">
