@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import Link from 'next/link';
 import { WeightGoalCard } from '@/components/dashboard/weight-goal-card';
-import { DailyHabitsCard } from '@/components/dashboard/daily-habits-card';
 import { MotivationalQuote } from '@/components/dashboard/motivational-quote';
 import { HealthProvider } from '@/hooks/use-health-store';
 
@@ -35,7 +34,6 @@ export default function DashboardPage() {
           <div className="lg:col-span-2 space-y-6">
              <MotivationalQuote />
              <WeightGoalCard />
-             <DailyHabitsCard />
           </div>
 
           <div className="space-y-6">
