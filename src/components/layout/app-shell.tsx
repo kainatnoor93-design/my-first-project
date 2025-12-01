@@ -12,7 +12,7 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, History, Home, LogOut, PackagePlus, User } from 'lucide-react';
+import { Bot, CalendarDays, History, Home, LogOut, PackagePlus, ShoppingCart, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
@@ -25,6 +25,7 @@ import { signOut } from 'firebase/auth';
 const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/medications', label: 'Medications', icon: PackagePlus },
+  { href: '/store', label: 'Store', icon: ShoppingCart },
   { href: '/appointments', label: 'Appointments', icon: CalendarDays },
   { href: '/history', label: 'History', icon: History },
   { href: '/tools', label: 'Tools', icon: Bot },
