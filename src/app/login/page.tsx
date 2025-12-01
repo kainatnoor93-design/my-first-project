@@ -33,7 +33,7 @@ export default function LoginPage() {
             <div className="mx-auto mb-4">
               <Logo />
             </div>
-          <CardTitle>Welcome to MediMinder</CardTitle>
+          <CardTitle>Welcome to WellPath</CardTitle>
           <CardDescription>Please wait while we sign you in...</CardDescription>
         </CardHeader>
         <CardContent className="text-center">

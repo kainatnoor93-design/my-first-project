@@ -21,6 +21,6 @@ export const Logo = (props: React.SVGProps<SVGSVGElement>) => (
         <path d="M18.36 18.36L15.53 15.53" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         <path d="M9.47 9.47L6.64 6.64" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
-    <span className="font-bold text-lg font-headline">MediMinder</span>
+    <span className="font-bold text-lg font-headline">WellPath</span>
   </div>
 );

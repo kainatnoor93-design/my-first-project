@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'MediMinder',
+  title: 'WellPath',
   description: 'Your personal medication assistant',
 };
 
