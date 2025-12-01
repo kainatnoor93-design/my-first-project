@@ -240,5 +240,29 @@ export const products: Product[] = [
     dosage: "1 softgel",
     imageUrl: "https://picsum.photos/seed/cla/400/400",
     imageHint: "softgel capsules",
+  },
+  {
+    id: "prod_fiber_supplement",
+    name: "Fiber Supplement",
+    description: "Supports digestive health and regularity with psyllium husk.",
+    dosage: "1 scoop",
+    imageUrl: "https://picsum.photos/seed/fiber/400/400",
+    imageHint: "powder jar",
+  },
+  {
+    id: "prod_digestive_enzymes",
+    name: "Digestive Enzymes",
+    description: "A broad-spectrum enzyme blend to aid in nutrient absorption.",
+    dosage: "1 capsule",
+    imageUrl: "https://picsum.photos/seed/enzymes/400/400",
+    imageHint: "capsule bottle",
+  },
+  {
+    id: "prod_antacid",
+    name: "Antacid Tablets",
+    description: "Fast-acting relief for heartburn and acid indigestion.",
+    dosage: "2 tablets",
+    imageUrl: "https://picsum.photos/seed/antacid/400/400",
+    imageHint: "chewable tablets",
   }
 ];
