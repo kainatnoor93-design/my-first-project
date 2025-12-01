@@ -20,12 +20,11 @@ const getInitialState = <T,>(key: string, defaultValue: T): T => {
 };
 
 export const useAppointmentStore = () => {
-  const [appointments, setAppointments] = useState<Appointment[]>(() =>
-    getInitialState<Appointment[]>(APPOINTMENTS_STORAGE_KEY, [])
-  );
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
+    setAppointments(getInitialState<Appointment[]>(APPOINTMENTS_STORAGE_KEY, []));
     setIsInitialized(true);
   }, []);
 

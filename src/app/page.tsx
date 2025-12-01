@@ -7,9 +7,6 @@ import { Bell, CheckCircle2, Pill } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import Link from 'next/link';
-import { WeightGoalCard } from '@/components/dashboard/weight-goal-card';
-import { MotivationalQuote } from '@/components/dashboard/motivational-quote';
-import { HealthProvider } from '@/hooks/use-health-store';
 
 export default function DashboardPage() {
   const { logDosage, getTodaysDoses } = useMedicationStore();
@@ -23,7 +20,6 @@ export default function DashboardPage() {
   };
 
   return (
-    <HealthProvider>
       <div className="flex flex-col gap-8 p-4 md:p-8">
         <header>
           <h1 className="text-3xl font-bold text-foreground font-headline">Dashboard</h1>
@@ -31,12 +27,7 @@ export default function DashboardPage() {
         </header>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
-             <MotivationalQuote />
-             <WeightGoalCard />
-          </div>
-
-          <div className="space-y-6">
+          <div className="lg:col-span-3 space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -93,6 +84,5 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </HealthProvider>
   );
 }

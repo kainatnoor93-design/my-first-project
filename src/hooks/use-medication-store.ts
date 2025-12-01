@@ -21,15 +21,13 @@ const getInitialState = <T,>(key: string, defaultValue: T): T => {
 };
 
 export const useMedicationStore = () => {
-  const [medications, setMedications] = useState<Medication[]>(() =>
-    getInitialState<Medication[]>(MEDS_STORAGE_KEY, [])
-  );
-  const [logs, setLogs] = useState<DosageLog[]>(() =>
-    getInitialState<DosageLog[]>(LOGS_STORAGE_KEY, [])
-  );
+  const [medications, setMedications] = useState<Medication[]>([]);
+  const [logs, setLogs] = useState<DosageLog[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
+    setMedications(getInitialState<Medication[]>(MEDS_STORAGE_KEY, []));
+    setLogs(getInitialState<DosageLog[]>(LOGS_STORAGE_KEY, []));
     setIsInitialized(true);
   }, []);
 
@@ -54,66 +52,77 @@ export const useMedicationStore = () => {
   }, [logs, isInitialized]);
 
   const generateTodaysDoses = useCallback(() => {
+    if (!isInitialized) return;
+
     const today = new Date();
     const todayStr = format(today, 'yyyy-MM-dd');
-    const todaysLogs: DosageLog[] = [];
-    
-    medications.forEach(med => {
-      const isDueToday = 
-        med.schedule.frequency === 'daily' ||
-        (med.schedule.frequency === 'specific_days' && med.schedule.days?.includes(today.getDay()));
+    let newLogsGenerated = false;
 
-      if (isDueToday) {
-        med.schedule.times.forEach(time => {
-          const [hours, minutes] = time.split(':');
-          const scheduledAt = new Date(today);
-          scheduledAt.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-          
-          const logId = `${med.id}-${todayStr}-${time}`;
+    setLogs(currentLogs => {
+      const todaysLogsAlreadyGenerated = currentLogs.some(log => log.id.includes(todayStr));
+      
+      let logsToProcess = [...currentLogs];
 
-          // Check if log already exists in the current state
-          const existingLog = logs.find(l => l.id === logId);
+      if (!todaysLogsAlreadyGenerated) {
+        const generatedForToday: DosageLog[] = [];
+        medications.forEach(med => {
+          const isDueToday = 
+            med.schedule.frequency === 'daily' ||
+            (med.schedule.frequency === 'specific_days' && med.schedule.days?.includes(today.getDay()));
 
-          if (!existingLog) {
-            todaysLogs.push({
-              id: logId,
-              medicationId: med.id,
-              medicationName: med.name,
-              scheduledAt: scheduledAt.toISOString(),
-              actionAt: null,
-              status: 'upcoming',
+          if (isDueToday) {
+            med.schedule.times.forEach(time => {
+              const [hours, minutes] = time.split(':');
+              const scheduledAt = new Date(today);
+              scheduledAt.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+              
+              const logId = `${med.id}-${todayStr}-${time}`;
+
+              // Check if log already exists
+              if (!currentLogs.find(l => l.id === logId) && !generatedForToday.find(l => l.id === logId)) {
+                 generatedForToday.push({
+                  id: logId,
+                  medicationId: med.id,
+                  medicationName: med.name,
+                  scheduledAt: scheduledAt.toISOString(),
+                  actionAt: null,
+                  status: 'upcoming',
+                });
+                newLogsGenerated = true;
+              }
             });
           }
         });
+
+        if(generatedForToday.length > 0) {
+          logsToProcess = [...logsToProcess, ...generatedForToday];
+        }
       }
+
+      // Mark past upcoming doses as missed
+      let logsUpdated = false;
+      const updatedLogs = logsToProcess.map(log => {
+        if (log.status === 'upcoming' && new Date(log.scheduledAt) < new Date()) {
+          logsUpdated = true;
+          return { ...log, status: 'missed' };
+        }
+        return log;
+      });
+
+      if (newLogsGenerated || logsUpdated) {
+        return updatedLogs;
+      }
+      
+      return currentLogs;
     });
 
-    if (todaysLogs.length > 0) {
-        setLogs(prevLogs => {
-            const newLogs = todaysLogs.filter(tl => !prevLogs.some(pl => pl.id === tl.id));
-            return [...prevLogs, ...newLogs];
-        });
-    }
+  }, [medications, isInitialized]);
 
-    // Mark past upcoming doses as missed
-    setLogs(prevLogs => {
-        let hasChanged = false;
-        const updatedLogs = prevLogs.map(log => {
-          if (log.status === 'upcoming' && new Date(log.scheduledAt) < new Date()) {
-            hasChanged = true;
-            return { ...log, status: 'missed' };
-          }
-          return log;
-        });
-        return hasChanged ? updatedLogs : prevLogs;
-    });
-
-  }, [medications, logs]);
 
   useEffect(() => {
     if (isInitialized) {
       generateTodaysDoses();
-      const interval = setInterval(generateTodaysDoses, 60000); // Check every minute for missed doses
+      const interval = setInterval(generateTodaysDoses, 60000);
       return () => clearInterval(interval);
     }
   }, [isInitialized, generateTodaysDoses]);
@@ -126,15 +135,10 @@ export const useMedicationStore = () => {
   
   const updateMedication = (updatedMed: Medication) => {
     setMedications(prev => prev.map(med => med.id === updatedMed.id ? updatedMed : med));
-    // After updating a medication, we might need to regenerate doses for today.
-    // A simple way is to just call generateTodaysDoses, but that might lead to other issues.
-    // For now, let's assume schedule changes will be reflected on the next day's generation.
-    // A more robust solution might remove future logs for this med and regenerate them.
   };
 
   const deleteMedication = (medicationId: string) => {
     setMedications(prev => prev.filter(med => med.id !== medicationId));
-    // Also remove any scheduled logs for today and the future for this medication
     const today = startOfDay(new Date());
     setLogs(prev => prev.filter(log => log.medicationId !== medicationId || new Date(log.scheduledAt) < today));
   };
@@ -153,7 +157,7 @@ export const useMedicationStore = () => {
 
     if (status === 'taken' && medication) {
       const newInventory = Math.max(0, medication.inventory - 1);
-      updateMedication({ ...medication, inventory: newInventory });
+      setMedications(prevMeds => prevMeds.map(m => m.id === medication.id ? { ...m, inventory: newInventory } : m));
     }
   };
 
@@ -175,6 +179,5 @@ export const useMedicationStore = () => {
     logDosage, 
     getTodaysDoses,
     getLogsForDate,
-    setMedications, // For drag and drop reordering
   };
 };
