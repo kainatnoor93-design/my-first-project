@@ -104,12 +104,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
          <SidebarFooter>
           <div className="flex items-center gap-2 p-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/1/100/100"} data-ai-hint="person portrait" />
-              <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
+              <AvatarImage src={user?.photoURL || ""} data-ai-hint="person face" />
+              <AvatarFallback>A</AvatarFallback>
             </Avatar>
             <div className="flex flex-col text-sm w-full overflow-hidden">
-                <span className="font-semibold text-foreground truncate">{user?.displayName || 'User'}</span>
-                <span className="text-muted-foreground truncate">{user?.email || 'user@mediminder.com'}</span>
+                <span className="font-semibold text-foreground truncate">{user?.isAnonymous ? 'Anonymous User' : (user?.displayName || 'User')}</span>
+                <span className="text-muted-foreground truncate">{user?.uid}</span>
             </div>
              <SidebarMenuButton variant="ghost" size="icon" className="shrink-0" onClick={handleSignOut} tooltip={{children: 'Sign Out', side: 'right'}}>
                 <LogOut />
