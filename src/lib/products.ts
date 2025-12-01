@@ -160,6 +160,37 @@ export const products: Product[] = [
     dosage: "2 tablets",
     imageUrl: "https://picsum.photos/seed/spirulina/400/400",
     imageHint: "green powder",
+  },
+  {
+    id: "prod_elderberry_syrup",
+    name: "Elderberry Syrup",
+    description: "A potent syrup to support immune function during seasonal changes.",
+    dosage: "1 teaspoon",
+    imageUrl: "https://picsum.photos/seed/elderberry/400/400",
+    imageHint: "syrup bottle",
+  },
+  {
+    id: "prod_vitamin_c_effervescent",
+    name: "Vitamin C Effervescent",
+    description: "A fun and fizzy way to get your daily dose of immune-boosting Vitamin C.",
+    dosage: "1 tablet in water",
+    imageUrl: "https://picsum.photos/seed/vitamincfizz/400/400",
+    imageHint: "fizzy drink",
+  },
+  {
+    id: "prod_immunity_booster",
+    name: "Immunity Booster Blend",
+    description: "A powerful herbal blend of Echinacea, Elderberry, and Zinc for max support.",
+    dosage: "2 capsules",
+    imageUrl: "https://picsum.photos/seed/immunityblend/400/400",
+    imageHint: "herb capsules",
+  },
+  {
+    id: "prod_coq10",
+    name: "Coenzyme Q10 (CoQ10)",
+    description: "An antioxidant that supports energy production and heart health.",
+    dosage: "1 softgel",
+    imageUrl: "https://picsum.photos/seed/coq10/400/400",
+    imageHint: "softgel capsules",
   }
 ];
-
