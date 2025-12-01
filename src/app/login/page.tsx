@@ -1,10 +1,10 @@
 'use client';
 
-import { use, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useAuth, useUser } from '@/firebase';
-import { GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { Logo } from '@/components/logo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -23,10 +23,9 @@ export default function LoginPage() {
     if (auth) {
       const provider = new GoogleAuthProvider();
       try {
-        await signInWithRedirect(auth, provider);
-        // The user will be redirected to the Google sign-in page.
-        // After signing in, they will be redirected back to your app.
-        // The onAuthStateChanged listener will handle the user state.
+        await signInWithPopup(auth, provider);
+        // After the popup closes, the onAuthStateChanged listener
+        // will detect the new user and the useEffect above will redirect.
       } catch (error) {
         console.error('Error during sign-in:', error);
       }
