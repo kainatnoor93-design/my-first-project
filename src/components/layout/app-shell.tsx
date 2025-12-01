@@ -12,11 +12,15 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, History, Home, PackagePlus, Stethoscope, User } from 'lucide-react';
+import { Bot, CalendarDays, History, Home, LogOut, PackagePlus, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useAuth, useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { signOut } from 'firebase/auth';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
@@ -26,8 +30,49 @@ const navItems = [
   { href: '/tools', label: 'Tools', icon: Bot },
 ];
 
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.replace('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    return (
+       <div className="flex h-screen w-full items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  return <>{children}</>;
+}
+
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { user } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    if (auth) {
+      try {
+        await signOut(auth);
+        router.push('/login');
+      } catch (error) {
+        console.error('Error signing out:', error);
+      }
+    }
+  };
+  
+  if (pathname === '/login') {
+    return <>{children}</>;
+  }
+
 
   return (
     <SidebarProvider>
@@ -59,17 +104,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
          <SidebarFooter>
           <div className="flex items-center gap-2 p-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="person portrait" />
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/1/100/100"} data-ai-hint="person portrait" />
+              <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col text-sm">
-                <span className="font-semibold text-foreground">User</span>
-                <span className="text-muted-foreground">user@mediminder.com</span>
+            <div className="flex flex-col text-sm w-full overflow-hidden">
+                <span className="font-semibold text-foreground truncate">{user?.displayName || 'User'}</span>
+                <span className="text-muted-foreground truncate">{user?.email || 'user@mediminder.com'}</span>
             </div>
+             <SidebarMenuButton variant="ghost" size="icon" className="shrink-0" onClick={handleSignOut} tooltip={{children: 'Sign Out', side: 'right'}}>
+                <LogOut />
+             </SidebarMenuButton>
           </div>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        <PrivateRoute>
+          {children}
+        </PrivateRoute>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
