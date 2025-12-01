@@ -1,0 +1,130 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model for patient data.
+ * All sensitive information, such as medical schedules and dosage logs, is stored within
+ * a user-specific data tree, ensuring that a user can only ever access their own data.
+ *
+ * Data Structure: All patient-specific data is nested under the path /patients/{patientId},
+ * where {patientId} corresponds directly to the Firebase Authentication user ID (UID).
+ * Publicly accessible information, like a global list of medications, is stored in a
+ * separate top-level collection (/medications).
+ *
+ * Key Security Decisions:
+ * - Patient data is strictly private. The {patientId} wildcard in the path MUST match the
+ *   authenticated user's UID for any access to be granted.
+ * - Listing all patients is explicitly disallowed to protect user privacy.
+ * - The top-level /medications collection is public for reads but locked for writes from
+ *   the client-side. This data is considered canonical and should only be managed by a
+ *   trusted backend or administrative process.
+ * - The default security posture is denial; access is only granted through explicit rules.
+ *
+ * Denormalization for Authorization: To ensure fast and simple authorization checks,
+ * the `patientId` is denormalized onto `MedicationSchedule` documents. This allows
+ * security rules to validate ownership on document creation without needing to read parent
+ * documents, which is more performant and cost-effective.
+ *
+ * Structural Segregation: Patient-specific data (private) is kept in a user-owned
+ * subcollection tree (/patients/{patientId}/...), while globally shared data (public)
+ * is in a separate top-level collection (/medications). This separation creates a clear
+ * and secure boundary between private and public information.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Validates that the currently signed-in user's UID matches the
+     * document owner's ID, typically from a path parameter.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * A robust check for update and delete operations. Ensures the user is the
+     * owner AND the document they are trying to modify actually exists.
+     * This prevents writes to non-existent documents.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Controls access to patient profile documents. Each patient document
+     * is owned by a single user.
+     * @path /patients/{patientId}
+     * @allow A user (UID 'user123') creating their own patient profile at /patients/user123. (create)
+     * @deny A user (UID 'user123') trying to read another user's profile at /patients/user456. (get)
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /patients/{patientId} {
+      allow get: if isOwner(patientId);
+      allow list: if false;
+      allow create: if isOwner(patientId) && request.resource.data.id == patientId;
+      allow update: if isExistingOwner(patientId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(patientId);
+
+      /**
+       * @description Controls access to a patient's medication schedules. Access is
+       * inherited from the parent patient document.
+       * @path /patients/{patientId}/medicationSchedules/{medicationScheduleId}
+       * @allow A user (UID 'user123') listing all of their schedules at /patients/user123/medicationSchedules. (list)
+       * @deny An anonymous user trying to create a schedule for any patient. (create)
+       * @principle Enforces document ownership for all operations within a user's private data tree.
+       */
+      match /medicationSchedules/{medicationScheduleId} {
+        allow get: if isOwner(patientId);
+        allow list: if isOwner(patientId);
+        allow create: if isOwner(patientId) && request.resource.data.patientId == patientId;
+        allow update: if isExistingOwner(patientId) && request.resource.data.patientId == resource.data.patientId;
+        allow delete: if isExistingOwner(patientId);
+
+        /**
+         * @description Controls access to dosage logs for a specific medication schedule.
+         * Access is inherited from the patient path.
+         * @path /patients/{patientId}/medicationSchedules/{medicationScheduleId}/dosageLogs/{dosageLogId}
+         * @allow A user (UID 'user123') deleting a dosage log they created. (delete)
+         * @deny A user (UID 'user456') trying to list dosage logs for user 'user123'. (list)
+         * @principle Ensures deep subcollections remain protected by the top-level ownership rule.
+         */
+        match /dosageLogs/{dosageLogId} {
+          allow get: if isOwner(patientId);
+          allow list: if isOwner(patientId);
+          allow create: if isOwner(patientId);
+          allow update: if isExistingOwner(patientId);
+          allow delete: if isExistingOwner(patientId);
+        }
+      }
+    }
+
+    /**
+     * @description Controls access to the global list of medications. This data is
+     * intended to be public for reading but not modifiable by clients.
+     * @path /medications/{medicationId}
+     * @allow Any user, including unauthenticated ones, reading medication details. (get, list)
+     * @deny Any authenticated user trying to create or modify a medication document. (create, update, delete)
+     * @principle Provides public read-only access to a canonical dataset, preventing client-side tampering.
+     */
+    match /medications/{medicationId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
