@@ -28,14 +28,6 @@ const medicationCategories = [
     advice: "If symptoms persist, consult your doctor."
   },
   {
-    title: "Antibiotics",
-    examples: "Amoxicillin, Azithromycin",
-    usedFor: "Bacterial infections",
-    cause: "Bacteria (not viruses)",
-    warning: "Do NOT take without prescription.",
-    advice: "Wrong antibiotics can cause resistance."
-  },
-  {
     title: "Antacids & Gastric Medicines",
     examples: "Omeprazole, Ranitidine, Gaviscon",
     usedFor: "Acidity, GERD, stomach pain",
@@ -51,7 +43,7 @@ const medicationCategories = [
     warning: "Can cause drowsiness.",
     advice: "Severe allergies need urgent medical care."
   },
-  {
+   {
     title: "Diabetes Medicines",
     examples: "Metformin, Insulin",
     usedFor: "Controlling blood sugar",
@@ -83,7 +75,21 @@ const medicationCategories = [
     warning: "Overuse can burn skin.",
     advice: "Severe acne needs dermatologist."
   },
-]
+];
+
+const antibioticClasses = [
+    { name: "Penicillins (β-Lactams)", examples: "Penicillin G, Amoxicillin, Augmentin, Piperacillin/Tazobactam" },
+    { name: "Cephalosporins (1st to 5th Gen)", examples: "Cephalexin, Cefuroxime, Ceftriaxone, Cefepime, Ceftaroline" },
+    { name: "Carbapenems (Broadest)", examples: "Meropenem, Imipenem, Ertapenem" },
+    { name: "Macrolides", examples: "Azithromycin, Clarithromycin, Erythromycin" },
+    { name: "Aminoglycosides", examples: "Gentamicin, Tobramycin, Amikacin" },
+    { name: "Fluoroquinolones", examples: "Ciprofloxacin, Levofloxacin, Moxifloxacin" },
+    { name: "Tetracyclines", examples: "Doxycycline, Minocycline, Tetracycline" },
+    { name: "Sulfonamides", examples: "Co-trimoxazole (TMP-SMX)" },
+    { name: "Glycopeptides", examples: "Vancomycin, Teicoplanin" },
+    { name: "Monobactams", examples: "Aztreonam" },
+];
+
 
 export function MedicationInfoTool() {
   const [result, setResult] = useState<MedicationInformationOutput | null>(null);
@@ -182,23 +188,16 @@ export function MedicationInfoTool() {
                 </Accordion>
               </CardContent>
             </Card>
+            <Button variant="outline" onClick={() => setResult(null)}>Search Again</Button>
           </div>
         )}
-
+        
         <Separator className="my-8" />
         
-        <div className="space-y-4">
+        <div className="space-y-6">
              <div className="space-y-2">
-                <h3 className="text-xl font-semibold">Common Medication Categories</h3>
-                <Card className="border-destructive/50 bg-destructive/10 text-destructive-foreground p-4">
-                    <div className="flex items-start gap-3">
-                        <AlertTriangle className="h-5 w-5 mt-1 text-destructive"/>
-                        <div>
-                             <h4 className="font-semibold text-destructive">Disclaimer</h4>
-                            <p className="text-sm">This information is for basic awareness only. Do NOT use any medicine without consulting a doctor. AI tools can help you understand symptoms, but only a qualified doctor can diagnose and prescribe the correct treatment.</p>
-                        </div>
-                    </div>
-                </Card>
+                <h3 className="text-xl font-semibold">Common Over-the-Counter Medication Categories</h3>
+                 <p className="text-sm text-muted-foreground">General information about common types of non-prescription medications.</p>
             </div>
             <Accordion type="single" collapsible className="w-full">
                 {medicationCategories.map((category, index) => (
@@ -208,14 +207,40 @@ export function MedicationInfoTool() {
                             <div className="prose prose-sm max-w-none dark:prose-invert">
                                 <p><strong>Examples:</strong> {category.examples}</p>
                                 <p><strong>Used for:</strong> {category.usedFor}</p>
-                                <p><strong>Cause:</strong> {category.cause}</p>
                                 <p><strong>Warning:</strong> {category.warning}</p>
-                                <p>➡ <strong>{category.advice}</strong></p>
+                                <p>➡ <strong>Advice: {category.advice}</strong></p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
                 ))}
             </Accordion>
+        </div>
+
+        <Separator className="my-8" />
+
+        <div className="space-y-6">
+             <div className="space-y-2">
+                <h3 className="text-xl font-semibold">Antibiotic Classes (For Educational Purposes)</h3>
+                 <Card className="border-destructive/50 bg-destructive/10 text-destructive-foreground p-4">
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle className="h-5 w-5 mt-1 text-destructive"/>
+                        <div>
+                             <h4 className="font-semibold text-destructive">Medical Warning</h4>
+                            <p className="text-sm">This is a list of common antibiotic classes and examples. Antibiotics are prescription-only drugs. **DO NOT** self-medicate. Using the wrong antibiotic or dose can be ineffective and contribute to antibiotic resistance, a major global health threat. Always consult a qualified doctor for diagnosis and treatment.</p>
+                        </div>
+                    </div>
+                </Card>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {antibioticClasses.map((abxClass) => (
+                    <Card key={abxClass.name} className="bg-secondary/30">
+                        <CardHeader>
+                            <CardTitle className="text-base">{abxClass.name}</CardTitle>
+                            <CardDescription>Examples: {abxClass.examples}</CardDescription>
+                        </CardHeader>
+                    </Card>
+                ))}
+            </div>
         </div>
 
       </CardContent>
