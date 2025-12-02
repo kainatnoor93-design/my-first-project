@@ -37,7 +37,7 @@ export default function PremiumPage() {
                 <div className="inline-block p-4 bg-primary/10 rounded-full mb-4">
                      <Gem className="h-10 w-10 text-primary"/>
                 </div>
-                <h1 className="text-4xl font-bold text-foreground font-headline">Unlock Premium Features</h1>
+                <h1 className="text-4xl font-bold text-foreground font-headline">Unlock All Premium Features</h1>
                 <p className="text-muted-foreground max-w-2xl mx-auto mt-2">
                     Take your wellness journey to the next level with personalized coaching and direct access to healthcare professionals.
                 </p>
