@@ -21,6 +21,7 @@ import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { signOut } from 'firebase/auth';
+import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
@@ -114,7 +115,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="font-semibold text-foreground truncate">{user?.isAnonymous ? 'Anonymous User' : (user?.displayName || 'User')}</span>
                 <span className="text-muted-foreground truncate">{user?.uid}</span>
             </div>
-             <SidebarMenuButton variant="ghost" size="icon" className="shrink-0" onClick={handleSignOut} tooltip={{children: 'Sign Out', side: 'right'}}>
+             <ThemeToggle />
+             <SidebarMenuButton variant="ghost" size="icon" className="shrink-0 h-8 w-8" onClick={handleSignOut} tooltip={{children: 'Sign Out', side: 'right'}}>
                 <LogOut />
              </SidebarMenuButton>
           </div>
