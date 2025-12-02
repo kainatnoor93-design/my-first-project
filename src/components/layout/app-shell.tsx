@@ -12,7 +12,7 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, History, Home, LogOut, PackagePlus, ShoppingCart, User } from 'lucide-react';
+import { Bot, CalendarDays, Gem, History, Home, LogOut, PackagePlus, ShoppingCart, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
@@ -29,6 +29,7 @@ const navItems = [
   { href: '/appointments', label: 'Appointments', icon: CalendarDays },
   { href: '/history', label: 'History', icon: History },
   { href: '/tools', label: 'Tools', icon: Bot },
+  { href: '/premium', label: 'Premium', icon: Gem },
 ];
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
