@@ -1,36 +1,37 @@
 'use client';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check, Gem, MessageSquareText, Video, Zap } from "lucide-react";
-import Image from "next/image";
+import { Gem, Video, Zap, CalendarPlus } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const features = [
     {
         icon: <Zap className="h-5 w-5"/>,
         title: "1:1 Diet Coaching",
-        description: "Get personalized guidance and meal plans from a certified dietitian to achieve your health goals faster."
+        description: "Get personalized guidance and meal plans from our AI dietitian to achieve your health goals faster.",
+        cta: "Get Your Plan",
+        link: "/tools"
     },
     {
         icon: <Video className="h-5 w-5"/>,
         title: "Video/Audio Consultation",
-        description: "Connect with healthcare professionals for live consultations directly through the app."
+        description: "Connect with healthcare professionals for live consultations directly through the app.",
+        cta: "Book a Consultation",
+        link: "/appointments"
     },
     {
-        icon: <Check className="h-5 w-5"/>,
+        icon: <CalendarPlus className="h-5 w-5"/>,
         title: "Weekly Check-ins",
-        description: "Receive continuous support and plan adjustments with regular progress reviews from your dedicated coach."
+        description: "Receive continuous support and plan adjustments with regular progress reviews from your dedicated coach.",
+        cta: "Schedule a Check-in",
+        link: "/appointments"
     }
 ]
 
-const handleContactUs = () => {
-    const whatsAppNumber = "923353264979"; // Replace with your business number
-    const message = "Hi! I'm interested in learning more about the premium features on WellPath.";
-    const encodedMessage = encodeURIComponent(message);
-    const url = `https://wa.me/${whatsAppNumber}?text=${encodedMessage}`;
-    window.open(url, '_blank');
-}
-
 export default function PremiumPage() {
+    const router = useRouter();
+
     return (
         <div className="flex flex-col gap-8 p-4 md:p-8">
             <header className="text-center">
@@ -45,34 +46,26 @@ export default function PremiumPage() {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 {features.map((feature, index) => (
-                    <Card key={index}>
+                    <Card key={index} className="flex flex-col">
                         <CardHeader className="items-center text-center">
                             <div className="p-3 bg-primary/20 rounded-full text-primary">
                                 {feature.icon}
                             </div>
                             <CardTitle>{feature.title}</CardTitle>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="flex-grow">
                             <CardDescription className="text-center">{feature.description}</CardDescription>
                         </CardContent>
+                        <CardFooter>
+                            <Button asChild className="w-full">
+                                <Link href={feature.link}>
+                                  {feature.cta}
+                                </Link>
+                            </Button>
+                        </CardFooter>
                     </Card>
                 ))}
             </div>
-
-            <Card className="max-w-5xl mx-auto w-full bg-gradient-to-r from-primary/80 to-primary text-primary-foreground">
-                <CardHeader>
-                    <CardTitle>Coming Soon!</CardTitle>
-                    <CardDescription className="text-primary-foreground/80">
-                        We are putting the final touches on our premium services. Click the button below to get notified and be the first to know when we launch!
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button variant="secondary" size="lg" className="w-full md:w-auto" onClick={handleContactUs}>
-                        <MessageSquareText className="mr-2"/>
-                        Contact Us For Early Access
-                    </Button>
-                </CardContent>
-            </Card>
         </div>
     );
 }
