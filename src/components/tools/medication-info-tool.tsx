@@ -78,7 +78,7 @@ const medicationCategories = [
 ];
 
 const antibioticClasses = [
-    { name: "Penicillins (β-Lactams)", examples: "Penicillin G, Amoxicillin, Augmentin, Piperacillin/Tazobactam" },
+    { name: "Penicillins (β-Lactams)", examples: "Amoxicillin, Augmentin, Piperacillin/Tazobactam" },
     { name: "Cephalosporins (1st to 5th Gen)", examples: "Cephalexin, Cefuroxime, Ceftriaxone, Cefepime, Ceftaroline" },
     { name: "Carbapenems (Broadest)", examples: "Meropenem, Imipenem, Ertapenem" },
     { name: "Macrolides", examples: "Azithromycin, Clarithromycin, Erythromycin" },
@@ -88,6 +88,14 @@ const antibioticClasses = [
     { name: "Sulfonamides", examples: "Co-trimoxazole (TMP-SMX)" },
     { name: "Glycopeptides", examples: "Vancomycin, Teicoplanin" },
     { name: "Monobactams", examples: "Aztreonam" },
+    { name: "Lincosamides", examples: "Clindamycin, Lincomycin" },
+    { name: "Oxazolidinones", examples: "Linezolid, Tedizolid" },
+    { name: "Streptogramins", examples: "Quinupristin/Dalfopristin" },
+    { name: "Nitroimidazoles", examples: "Metronidazole, Tinidazole" },
+    { name: "Rifamycins", examples: "Rifampicin, Rifabutin" },
+    { name: "Polymyxins", examples: "Colistin, Polymyxin B" },
+    { name: "Anti-Tuberculosis (TB)", examples: "Isoniazid, Rifampicin, Ethambutol, Pyrazinamide" },
+    { name: "Anti-Leprosy", examples: "Dapsone, Clofazimine, Rifampicin" },
 ];
 
 
