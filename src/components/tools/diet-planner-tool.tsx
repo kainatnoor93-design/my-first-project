@@ -16,6 +16,8 @@ import { Loader2, UtensilsCrossed } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
+import { useDietPlanStore } from '@/hooks/use-diet-plan-store';
+import { useRouter } from 'next/navigation';
 
 const healthGoals = [
   { id: 'weight_loss', label: 'Weight Loss' },
@@ -43,9 +45,12 @@ const medicalConditions = [
 
 
 export function DietPlannerTool() {
-  const [result, setResult] = useState<DietPlanOutput | null>(null);
+  const { dietPlan, setDietPlan, clearDietPlan } = useDietPlanStore();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  const result = dietPlan;
 
   const form = useForm<z.infer<typeof DietPlanInputSchema>>({
     resolver: zodResolver(DietPlanInputSchema),
@@ -66,12 +71,13 @@ export function DietPlannerTool() {
   async function onSubmit(values: z.infer<typeof DietPlanInputSchema>) {
     setIsLoading(true);
     setError(null);
-    setResult(null);
+    clearDietPlan();
 
     const response = await generateDietPlanAction(values);
 
     if (response.success && response.data) {
-      setResult(response.data);
+      setDietPlan(response.data);
+      router.push('/');
     } else {
       setError(response.error || 'An unknown error occurred.');
     }
@@ -87,7 +93,8 @@ export function DietPlannerTool() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {!result && (
+        {
+          !result && (
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div>
@@ -373,56 +380,15 @@ export function DietPlannerTool() {
         )}
 
         {error && <p className="mt-4 text-destructive">{error}</p>}
-
-        {result && (
-          <div className="mt-6 space-y-6">
-            <Card className="bg-accent/20 border-accent">
-                <CardHeader>
-                    <CardTitle>Plan Summary</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-sm text-accent-foreground">{result.summary}</p>
-                </CardContent>
-            </Card>
-
-            <Accordion type="single" collapsible defaultValue="Day 1" className="w-full">
-              {result.plan.map((dailyPlan, index) => (
-                <AccordionItem value={`Day ${index + 1}`} key={index}>
-                  <AccordionTrigger className='text-lg font-bold font-headline'>
-                    {dailyPlan.day}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-4">
-                        <div className="text-right space-x-2">
-                             <Badge variant="secondary">Calories: {dailyPlan.dailyTotals.calories} kcal</Badge>
-                             <Badge variant="secondary">Protein: {dailyPlan.dailyTotals.protein}g</Badge>
-                             <Badge variant="secondary">Carbs: {dailyPlan.dailyTotals.carbs}g</Badge>
-                             <Badge variant="secondary">Fat: {dailyPlan.dailyTotals.fat}g</Badge>
-                        </div>
-                      <MealCard title="Breakfast" meal={dailyPlan.meals.breakfast} />
-                      <MealCard title="Lunch" meal={dailyPlan.meals.lunch} />
-                      <MealCard title="Dinner" meal={dailyPlan.meals.dinner} />
-                      {dailyPlan.meals.snacks.length > 0 && (
-                        <div>
-                          <h4 className="font-semibold mb-2">Snacks</h4>
-                          <div className="grid gap-2">
-                            {dailyPlan.meals.snacks.map((snack, i) => (
-                              <MealCard title={`Snack ${i + 1}`} meal={snack} key={i} />
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-
-            <Button onClick={() => setResult(null)} variant="outline">
-              Start Over
-            </Button>
-          </div>
-        )}
+        {
+          result && (
+            <div className="text-center space-y-4">
+              <p className="text-lg font-semibold">You already have an active diet plan.</p>
+              <p className="text-muted-foreground">Generating a new plan will overwrite your current one and clear your grocery list.</p>
+              <Button onClick={() => clearDietPlan()}>Clear Plan & Start Over</Button>
+            </div>
+          )
+        }
       </CardContent>
     </Card>
   );
