@@ -2,8 +2,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Gem, Video, Zap, CalendarPlus } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { MessageSquareText } from "lucide-react";
 
 const features = [
     {
@@ -11,26 +10,30 @@ const features = [
         title: "1:1 Diet Coaching",
         description: "Get personalized guidance and meal plans from our AI dietitian to achieve your health goals faster.",
         cta: "Get Your Plan",
-        link: "/tools"
     },
     {
         icon: <Video className="h-5 w-5"/>,
         title: "Video/Audio Consultation",
         description: "Connect with healthcare professionals for live consultations directly through the app.",
         cta: "Book a Consultation",
-        link: "/appointments"
     },
     {
         icon: <CalendarPlus className="h-5 w-5"/>,
         title: "Weekly Check-ins",
         description: "Receive continuous support and plan adjustments with regular progress reviews from your dedicated coach.",
         cta: "Schedule a Check-in",
-        link: "/appointments"
     }
 ]
 
 export default function PremiumPage() {
-    const router = useRouter();
+
+    const handleWhatsAppInquiry = (featureTitle: string) => {
+        const whatsAppNumber = "923353264979"; // Your WhatsApp number
+        const message = `Hi! I'm interested in the "${featureTitle}" premium service.`;
+        const encodedMessage = encodeURIComponent(message);
+        const url = `https://wa.me/${whatsAppNumber}?text=${encodedMessage}`;
+        window.open(url, '_blank');
+    };
 
     return (
         <div className="flex flex-col gap-8 p-4 md:p-8">
@@ -57,10 +60,9 @@ export default function PremiumPage() {
                             <CardDescription className="text-center">{feature.description}</CardDescription>
                         </CardContent>
                         <CardFooter>
-                            <Button asChild className="w-full">
-                                <Link href={feature.link}>
-                                  {feature.cta}
-                                </Link>
+                            <Button className="w-full" onClick={() => handleWhatsAppInquiry(feature.title)}>
+                                <MessageSquareText className="mr-2 h-4 w-4"/>
+                                {feature.cta}
                             </Button>
                         </CardFooter>
                     </Card>
