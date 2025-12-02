@@ -12,7 +12,7 @@ import {
   SidebarFooter,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Bot, CalendarDays, Gem, History, Home, LogOut, PackagePlus, ShoppingCart, User } from 'lucide-react';
+import { BookOpen, Bot, CalendarDays, Gem, History, Home, LogOut, PackagePlus, ShoppingCart, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '../logo';
@@ -26,6 +26,7 @@ const navItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/medications', label: 'Medications', icon: PackagePlus },
   { href: '/store', label: 'Store', icon: ShoppingCart },
+  { href: '/guides', label: 'Guides & Books', icon: BookOpen },
   { href: '/appointments', label: 'Appointments', icon: CalendarDays },
   { href: '/history', label: 'History', icon: History },
   { href: '/tools', label: 'Tools', icon: Bot },
